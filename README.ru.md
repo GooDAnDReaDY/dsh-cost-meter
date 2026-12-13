@@ -129,7 +129,7 @@ dsh-cost-meter:
 | `monthlySpendLimitUsd` | GUI / `settings.yaml` | `number` | `0` | Месячный жесткий лимит расходов в USD (0 — выключен) |
 | `budgetHardBlock` | GUI / `settings.yaml` | `boolean` | `false` | Флаг предупреждения в UI и метриках Prometheus при превышении лимита |
 | `exportPrometheusMetrics` | GUI / `settings.yaml` | `boolean` | `true` | Эндпоинт метрик Prometheus `/dsh-cost-meter/metrics` |
-| `cacheKeepAliveEnabled` | GUI / `settings.yaml` | `boolean` | `false` | Автоматический микро-пинг для сохранения 90% скидки на промпт-кеш |
+| `cacheKeepAliveEnabled` / `keepAliveProvider` / `keepAliveModel` | `boolean` / `string` / `string` | `false` / `""` / `""` | Повторно отправляет префикс последнего промпта через LLM-хост, чтобы освежить провайдерский prompt cache. Расходует входные токены; требуются provider и model. |
 | `cacheTtlMinutes` | GUI / `settings.yaml` | `number` | `10` | Время жизни кеша промпта в минутах (от 1 до 60) |
 | `defaultSessionTag` | GUI / `settings.yaml` | `string` | `""` | Код проекта или клиента по умолчанию (например, `client:acme`) |
 | `deepseekPeakPrices` | Только `settings.yaml` | `object` | `{}` | Переопределение встроенных пиковых ставок DeepSeek по id модели |

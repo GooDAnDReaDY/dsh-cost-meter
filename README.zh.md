@@ -129,6 +129,7 @@ dsh-cost-meter:
 | `dailySpendLimitUsd` | `number` | `0` | 每日花费上限（USD，0 为关闭） |
 | `monthlySpendLimitUsd` | `number` | `0` | 每月花费上限（USD，0 为关闭） |
 | `budgetHardBlock` | `boolean` | `false` | 达到上限时在界面与 Prometheus 指标中标记告警 |
+| `cacheKeepAliveEnabled` / `keepAliveProvider` / `keepAliveModel` | `boolean` / 字符 / 字符 | `false` / `""` / `""` | 通过宿主 LLM 重新发送上次提示前缀以刷新供应商 prompt cache。会消耗输入 token，需同时配置 provider 与 model。 |
 | `exportPrometheusMetrics` | `boolean` | `true` | 是否开放 `/dsh-cost-meter/metrics` Prometheus 指标端点 |
 | `defaultSessionTag` | `string` | `""` | 默认项目/客户计费标签 |
 | `modelMap` | `object` | `{}` | 模型别名映射表 |

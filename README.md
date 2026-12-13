@@ -129,7 +129,7 @@ dsh-cost-meter:
 | `monthlySpendLimitUsd` | GUI / `settings.yaml` | `number` | `0` | Hard monthly spending cap in USD (0 disables) |
 | `budgetHardBlock` | GUI / `settings.yaml` | `boolean` | `false` | Highlight cap overrun flag in UI and Prometheus metrics when spending cap is reached |
 | `exportPrometheusMetrics` | GUI / `settings.yaml` | `boolean` | `true` | Expose Prometheus metrics endpoint at `/dsh-cost-meter/metrics` |
-| `cacheKeepAliveEnabled` | GUI / `settings.yaml` | `boolean` | `false` | Automatically ping prompt cache before expiration to preserve 90% discount |
+| `cacheKeepAliveEnabled` / `keepAliveProvider` / `keepAliveModel` | `boolean` / `string` / `string` | `false` / `""` / `""` | Re-issues the last prompt prefix through the host LLM to refresh the provider prompt cache. Costs input tokens; requires provider and model ids. |
 | `cacheTtlMinutes` | GUI / `settings.yaml` | `number` | `10` | Prompt cache expiration window in minutes (1 to 60) |
 | `defaultSessionTag` | GUI / `settings.yaml` | `string` | `""` | Default client billing code or project tag (e.g. `client:acme`) |
 | `deepseekPeakPrices` | `settings.yaml` only | `object` | `{}` | Override built-in DeepSeek peak rates by model id |

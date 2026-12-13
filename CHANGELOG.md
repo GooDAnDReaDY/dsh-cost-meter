@@ -1,3 +1,25 @@
+## [0.8.46] - 2026-12-13
+
+### Fixed
+- Trust gate is selected by what the core exposes: `requestRejection` (0.2.x) or `isTrustedRequest` (0.3.x). The gate is applied instead of being skipped silently on rc1, a throwing gate fails closed, and a missing gate logs one warning (#197).
+- `GET /dsh-cost-meter/state` reports `authGate` (`session` | `source` | `none`) so degradation is visible without reading logs (#197).
+- Turn history caching is keyed per session instead of one module-global array; labelled sessions no longer overwrite each other (#198).
+- Peer ranges for `dsh-host-webserver`, `dsh-session-projection` and `dsh-settings` now cover the 0.3 line explicitly (#199).
+
+### Changed
+- Caller-trust helpers moved to `lib/caller-trust.js` so `lib/index.js` stays within its 320-line invariant.
+- Module size limits for `lib/client.js` (≤3800) and `lib/analytics.js` (≤800) are documented and guarded by `test/size-invariant.test.js` (#200).
+
+## [0.8.45] - 2026-11-30
+
+### Changed
+- **Real runtime features instead of stubs (#192)**: `smartTruncation` now truncates oversized tool results through `tools/post-execute` (head+tail, other blocks untouched); `budgetHardBlock` blocks new agent steps at `agent/pre-step` when a spend cap is reached; cache keep-alive re-issues the captured prompt prefix through `ctx.llm.stream` and costs real input tokens, requiring `keepAliveProvider`/`keepAliveModel`; `POST /dsh-cost-meter/warmup` performs the real ping and returns `409` with the reason when it cannot.
+- **Removed git-commit trailers (#192)**: `gitCommitTrailers` and `lib/git-trailer.js` are gone; the plugin no longer rewrites commit history.
+
+### Added
+- **autoFxRate in Settings Card (#191)**: the toggle round-trips as a boolean, localized in en/zh, with a dedicated locale test.
+- **Tests**: `test/issue-192-real-features.test.mjs` (truncation, budget gate, keep-alive ping) and `test/issue-191-autofxrate.test.mjs`.
+
 ## [0.8.44] - 2026-11-27
 
 ### Fixed
